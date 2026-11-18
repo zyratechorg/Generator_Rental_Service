@@ -1,0 +1,348 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PowerStore customer dashboard for booking generators, tracking active rentals, and viewing invoices."><title>Dashboard | PowerStore</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css"></head><body><div class="topbar"><div class="container"><span>⚡ Reliable temporary power, wherever work happens</span><span>24/7 Dispatch: +1 (800) 555-0148&nbsp; · &nbsp;support@generatorsupply.example</span></div></div>
+<header class="navbar"><div class="container nav-inner"><a class="logo" href="index.html"><span class="logo-mark">ϟ</span><span>POWER<span style="color:#d89400">STORE</span></span></a>
+<nav class="nav-links"><a class="" href="index.html">Home1</a><a class="" href="home2.html">Home2</a><a class="" href="services.html">Services</a><a class="" href="fleet.html">Our Fleet</a><a class="" href="about.html">About</a><a class="active" href="dashboard.html">Dashboard</a><a class="" href="contact.html">Contact</a><div class="nav-mobile-actions"><button class="icon-btn" type="button" data-rtl-toggle aria-label="Toggle RTL">RTL</button><button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button><a class="btn" href="login.html">Sign in</a></div></nav><div class="nav-actions"><button class="icon-btn" data-rtl-toggle aria-label="Toggle RTL">RTL</button><button class="icon-btn" data-theme-toggle aria-label="Toggle theme">☾</button><a class="btn" href="login.html">Sign in</a><button class="icon-btn mobile-menu" data-menu-toggle aria-label="Open menu">☰</button></div></div></header>
+
+<section class="page-hero" style="padding-bottom:84px">
+  <div class="container">
+    <div class="dash-hero-bar">
+      <div>
+        <div class="breadcrumbs">HOME / CUSTOMER DASHBOARD</div>
+        <h1>Customer Power Dashboard</h1>
+        <p>Book generators from available fleet stock, track live site telemetry and delivery status, and manage rental invoices.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+          <a class="btn" href="#book-generator">Book a Generator ↓</a>
+          <a class="btn btn-light" href="#track-rentals">Track Rentals</a>
+          <a class="btn btn-light" href="#view-invoices">View Invoices</a>
+        </div>
+      </div>
+      <div class="dash-account-pill">
+        <div style="font-weight:800;color:#fff">Apex Construction Ltd · Account #PS-4092</div>
+        <div style="color:#c4d0dd;margin-top:2px">24/7 Priority Dispatch Active · Chennai Region</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Rentals</div>
+      <strong class="kpi-value" id="kpi-active-count">3</strong>
+      <span class="kpi-meta">All running within spec</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">In Transit / Scheduled</div>
+      <strong class="kpi-value" id="kpi-transit-count">2</strong>
+      <span class="kpi-meta">Next delivery ETA 14:30</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Deployed Capacity</div>
+      <strong class="kpi-value" id="kpi-capacity-total">570 kVA</strong>
+      <span class="kpi-meta">Across 3 active jobsites</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Balance Due Soon</div>
+      <strong class="kpi-value">$2,730</strong>
+      <span class="kpi-meta" style="color:#b91c1c">Invoice INV-9042 due Nov 25</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="book-generator">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Instant Reservation</div>
+        <h2>Book a generator</h2>
+      </div>
+      <p>Select capacity, schedule delivery dates, and attach optional power distribution accessories.</p>
+    </div>
+    <div class="dash-layout">
+      <div class="card">
+        <div class="card-body">
+          <h3 style="margin-top:0;margin-bottom:16px">New Generator Booking</h3>
+          <form data-booking-form>
+            <div class="form-grid">
+              <div class="field">
+                <label for="book-model">Generator Capacity / Model *</label>
+                <select class="form-control" id="book-model" name="model" required>
+                  <option value="45 kVA Silent Portable" data-rate="185" data-kva="45">45 kVA Silent Portable ($185/day)</option>
+                  <option value="125 kVA Prime Site Power" data-rate="340" data-kva="125">125 kVA Prime Site Power ($340/day)</option>
+                  <option value="250 kVA Commercial Workhorse" data-rate="590" data-kva="250">250 kVA Commercial Workhorse ($590/day)</option>
+                  <option value="500 kVA Heavy Industrial" data-rate="1050" data-kva="500">500 kVA Heavy Industrial ($1,050/day)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="book-qty">Quantity *</label>
+                <input class="form-control" id="book-qty" name="quantity" type="number" min="1" max="10" value="1" required>
+              </div>
+              <div class="field">
+                <label for="book-date">Delivery Start Date *</label>
+                <input class="form-control" id="book-date" name="startDate" type="date" value="2026-11-22" required>
+              </div>
+              <div class="field">
+                <label for="book-duration">Rental Duration *</label>
+                <select class="form-control" id="book-duration" name="duration" required>
+                  <option value="3" data-label="3 Days">3 Days</option>
+                  <option value="7" data-label="7 Days (1 Week)" selected>7 Days (1 Week)</option>
+                  <option value="14" data-label="14 Days (2 Weeks)">14 Days (2 Weeks)</option>
+                  <option value="30" data-label="30 Days (1 Month)">30 Days (1 Month)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="book-site">Project Site Location *</label>
+                <input class="form-control" id="book-site" name="site" type="text" placeholder="e.g. Harbor Terminal Gate 4, Chennai" required>
+              </div>
+              <div class="field">
+                <label for="book-app">Application Type</label>
+                <select class="form-control" id="book-app" name="application">
+                  <option>Construction Site</option>
+                  <option>Industrial Standby / Backup</option>
+                  <option>Live Event / Production</option>
+                  <option>Commercial Facility</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label>Optional Accessories &amp; Support</label>
+                <div class="checkbox-grid">
+                  <label class="checkbox-label"><input type="checkbox" name="accessories" value="Distribution Board" data-addon="35"> Weatherproof Distribution Board (+$35/day)</label>
+                  <label class="checkbox-label"><input type="checkbox" name="accessories" value="Bulk Fuel Tank" data-addon="45"> External Bulk Fuel Tank (+$45/day)</label>
+                  <label class="checkbox-label"><input type="checkbox" name="accessories" value="Transfer Switch" data-addon="60"> Automatic Transfer Switch (+$60/day)</label>
+                  <label class="checkbox-label"><input type="checkbox" name="accessories" value="On-Site Technician" data-addon="120"> On-Site Technician (+$120/day)</label>
+                </div>
+              </div>
+              <div class="field full">
+                <button class="btn" type="submit">Confirm Generator Booking ↗</button>
+                <div data-booking-message style="color:#17834c;font-weight:700;margin-top:10px" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="card-body">
+          <div class="kicker">Instant Estimate</div>
+          <h3 style="margin-top:6px;margin-bottom:14px">Booking Summary</h3>
+          <div class="invoice-line"><span>Selected Unit</span><strong id="est-model">45 kVA Silent Portable × 1</strong></div>
+          <div class="invoice-line"><span>Rental Term</span><strong id="est-duration">7 Days (1 Week)</strong></div>
+          <div class="invoice-line"><span>Accessories</span><strong id="est-addons">None selected</strong></div>
+          <div class="invoice-total"><span>Estimated Hire</span><span id="est-total">$1,295</span></div>
+          <ul class="check-list" style="margin-top:18px">
+            <li>Pre-delivery load bank inspection included</li>
+            <li>24/7 telemetry &amp; low-fuel alerts</li>
+            <li>Flexible extension or early off-hire</li>
+          </ul>
+          <div class="info-box" style="margin-top:16px">
+            <div class="kicker">24/7 Dispatch Desk</div>
+            <strong>+1 (800) 555-0148</strong><br>
+            <small>Need same-day emergency deployment? Call our dispatch team directly.</small>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="track-rentals" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Live Fleet Telemetry</div>
+        <h2>Track rentals</h2>
+      </div>
+      <div class="filter-tabs" role="tablist" aria-label="Filter rentals by status">
+        <button class="filter-btn active" type="button" data-rental-filter="all">All</button>
+        <button class="filter-btn" type="button" data-rental-filter="active">Active</button>
+        <button class="filter-btn" type="button" data-rental-filter="transit">In Transit</button>
+        <button class="filter-btn" type="button" data-rental-filter="scheduled">Scheduled</button>
+        <button class="filter-btn" type="button" data-rental-filter="completed">Completed</button>
+      </div>
+    </div>
+
+    <div id="rental-status-banner" class="status-banner" aria-live="polite">
+      <span id="rental-status-text"></span>
+      <button type="button" class="btn btn-outline btn-sm" data-close-banner>Dismiss</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rental ID</th>
+              <th>Generator Unit</th>
+              <th>Site Location</th>
+              <th>Rental Dates</th>
+              <th>Telemetry / Progress</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rentals-table-body">
+            <tr data-status="active">
+              <td><strong>RNT-2026-841</strong></td>
+              <td>250 kVA Commercial Workhorse</td>
+              <td>Metro Tech Park Phase II</td>
+              <td>Nov 04 – Nov 28</td>
+              <td>
+                <small>Load 68% · Fuel 82%</small>
+                <div class="progress-mini"><span style="width:82%"></span></div>
+              </td>
+              <td><span class="badge badge-active">Active</span></td>
+              <td><button class="btn btn-outline btn-sm" type="button" data-rental-action="RNT-2026-841" data-rental-info="RNT-2026-841 (250 kVA) is active at Metro Tech Park Phase II · Load 68%, Fuel 82% · Next scheduled refueling: Nov 20 at 09:00.">Details</button></td>
+            </tr>
+            <tr data-status="active">
+              <td><strong>RNT-2026-835</strong></td>
+              <td>200 kVA Twin-Pack Acoustic</td>
+              <td>Harbor Cold Storage</td>
+              <td>Nov 01 – Nov 30</td>
+              <td>
+                <small>Load 54% · Fuel 76%</small>
+                <div class="progress-mini"><span style="width:76%"></span></div>
+              </td>
+              <td><span class="badge badge-active">Active</span></td>
+              <td><button class="btn btn-outline btn-sm" type="button" data-rental-action="RNT-2026-835" data-rental-info="RNT-2026-835 (200 kVA) is active at Harbor Cold Storage · Load 54%, Fuel 76% · Synchronized dual-unit operation nominal.">Details</button></td>
+            </tr>
+            <tr data-status="active">
+              <td><strong>RNT-2026-829</strong></td>
+              <td>120 kVA Mobile Prime</td>
+              <td>Eastside Hospital Annex</td>
+              <td>Oct 28 – Nov 25</td>
+              <td>
+                <small>Load 42% · Fuel 91%</small>
+                <div class="progress-mini"><span style="width:91%"></span></div>
+              </td>
+              <td><span class="badge badge-active">Active</span></td>
+              <td><button class="btn btn-outline btn-sm" type="button" data-rental-action="RNT-2026-829" data-rental-info="RNT-2026-829 (120 kVA) is active at Eastside Hospital Annex · Automatic Transfer Switch armed · Fuel 91%.">Details</button></td>
+            </tr>
+            <tr data-status="transit">
+              <td><strong>RNT-2026-852</strong></td>
+              <td>125 kVA Prime Site Power</td>
+              <td>Central Rail Yard Gate B</td>
+              <td>Nov 18 – Dec 02</td>
+              <td>
+                <small>Dispatch Truck #14 · 12 km away</small>
+                <div class="progress-mini"><span style="width:65%"></span></div>
+              </td>
+              <td><span class="badge badge-transit">In Transit</span></td>
+              <td><button class="btn btn-sm" type="button" data-rental-action="RNT-2026-852" data-rental-info="RNT-2026-852 (125 kVA) is en route via Dispatch Truck #14 to Central Rail Yard Gate B · Driver ETA today at 14:30.">Track</button></td>
+            </tr>
+            <tr data-status="scheduled">
+              <td><strong>RNT-2026-860</strong></td>
+              <td>45 kVA Silent Portable</td>
+              <td>Marina Pavilion Event</td>
+              <td>Nov 24 – Nov 27</td>
+              <td>
+                <small>Pre-delivery inspection passed</small>
+                <div class="progress-mini"><span style="width:100%"></span></div>
+              </td>
+              <td><span class="badge badge-scheduled">Scheduled</span></td>
+              <td><button class="btn btn-outline btn-sm" type="button" data-rental-action="RNT-2026-860" data-rental-info="RNT-2026-860 (45 kVA) passed load bank QA and is queued for Nov 24 morning delivery to Marina Pavilion Event.">Details</button></td>
+            </tr>
+            <tr data-status="completed">
+              <td><strong>RNT-2026-798</strong></td>
+              <td>300 kVA Heavy Industrial</td>
+              <td>North Bridge Overpass</td>
+              <td>Oct 02 – Oct 24</td>
+              <td>
+                <small>Off-hired · 412 total run hrs</small>
+                <div class="progress-mini"><span style="width:100%"></span></div>
+              </td>
+              <td><span class="badge badge-completed">Completed</span></td>
+              <td><button class="btn btn-outline btn-sm" type="button" data-rental-action="RNT-2026-798" data-rental-info="RNT-2026-798 (300 kVA) completed off-hire at North Bridge Overpass on Oct 24 · Final invoice INV-8994 paid in full.">Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="view-invoices">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Billing &amp; Receipts</div>
+        <h2>View invoices</h2>
+      </div>
+      <p>Select any rental billing cycle to inspect itemized generator, cabling, and delivery charges.</p>
+    </div>
+
+    <div class="invoice-layout">
+      <div class="table-card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Rental ID</th>
+                <th>Billing Period</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>INV-9042</strong></td>
+                <td>RNT-2026-841</td>
+                <td>Nov 04 – Nov 18</td>
+                <td><strong>$2,730.00</strong></td>
+                <td><span class="badge badge-due">Due Soon</span></td>
+                <td><button class="btn btn-sm" type="button" data-invoice-id="INV-9042" data-invoice-rental="RNT-2026-841" data-invoice-period="Nov 04 – Nov 18, 2026" data-invoice-status="Due Soon" data-invoice-status-class="badge-due" data-invoice-hire="$2,250.00" data-invoice-cable="$180.00" data-invoice-delivery="$170.00" data-invoice-tax="$130.00" data-invoice-total="$2,730.00">View Invoice</button></td>
+              </tr>
+              <tr>
+                <td><strong>INV-9038</strong></td>
+                <td>RNT-2026-835</td>
+                <td>Nov 01 – Nov 15</td>
+                <td><strong>$3,120.00</strong></td>
+                <td><span class="badge badge-transit">Pending</span></td>
+                <td><button class="btn btn-outline btn-sm" type="button" data-invoice-id="INV-9038" data-invoice-rental="RNT-2026-835" data-invoice-period="Nov 01 – Nov 15, 2026" data-invoice-status="Pending" data-invoice-status-class="badge-transit" data-invoice-hire="$2,620.00" data-invoice-cable="$210.00" data-invoice-delivery="$140.00" data-invoice-tax="$150.00" data-invoice-total="$3,120.00">View Invoice</button></td>
+              </tr>
+              <tr>
+                <td><strong>INV-9019</strong></td>
+                <td>RNT-2026-829</td>
+                <td>Oct 28 – Nov 11</td>
+                <td><strong>$1,890.00</strong></td>
+                <td><span class="badge badge-paid">Paid</span></td>
+                <td><button class="btn btn-outline btn-sm" type="button" data-invoice-id="INV-9019" data-invoice-rental="RNT-2026-829" data-invoice-period="Oct 28 – Nov 11, 2026" data-invoice-status="Paid" data-invoice-status-class="badge-paid" data-invoice-hire="$1,520.00" data-invoice-cable="$140.00" data-invoice-delivery="$140.00" data-invoice-tax="$90.00" data-invoice-total="$1,890.00">View Invoice</button></td>
+              </tr>
+              <tr>
+                <td><strong>INV-8994</strong></td>
+                <td>RNT-2026-798</td>
+                <td>Oct 02 – Oct 24</td>
+                <td><strong>$4,650.00</strong></td>
+                <td><span class="badge badge-paid">Paid</span></td>
+                <td><button class="btn btn-outline btn-sm" type="button" data-invoice-id="INV-8994" data-invoice-rental="RNT-2026-798" data-invoice-period="Oct 02 – Oct 24, 2026" data-invoice-status="Paid" data-invoice-status-class="badge-paid" data-invoice-hire="$3,900.00" data-invoice-cable="$280.00" data-invoice-delivery="$250.00" data-invoice-tax="$220.00" data-invoice-total="$4,650.00">View Invoice</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="invoice-preview" id="invoice-preview-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
+          <div>
+            <div class="kicker">Invoice Preview</div>
+            <h3 style="margin:4px 0 2px" id="inv-detail-id">INV-9042</h3>
+            <small style="color:var(--muted)" id="inv-detail-meta">Rental RNT-2026-841 · Nov 04 – Nov 18, 2026</small>
+          </div>
+          <span class="badge badge-due" id="inv-detail-badge">Due Soon</span>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:var(--bg);margin-bottom:16px;font-size:.86rem">
+          <strong>Billed To:</strong> Apex Construction Ltd (#PS-4092)<br>
+          <span style="color:var(--muted)">Accounts Payable · billing@apexconstruction.example</span>
+        </div>
+        <div class="invoice-line"><span>Generator Hire</span><strong id="inv-detail-hire">$2,250.00</strong></div>
+        <div class="invoice-line"><span>Distribution &amp; Cabling</span><strong id="inv-detail-cable">$180.00</strong></div>
+        <div class="invoice-line"><span>Delivery &amp; Commissioning</span><strong id="inv-detail-delivery">$170.00</strong></div>
+        <div class="invoice-line"><span>Service Tax (5%)</span><strong id="inv-detail-tax">$130.00</strong></div>
+        <div class="invoice-total"><span>Total Amount</span><span id="inv-detail-total">$2,730.00</span></div>
+        <button class="btn" type="button" style="width:100%;margin-top:20px" data-print-invoice>Print / Download PDF</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="logo" href="index.html" style="color:#fff"><span class="logo-mark">ϟ</span>POWERSTORE</a><p>Dependable generator rentals and on-site power support for projects, events and essential operations.</p><div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a></div></div><div><h4>Explore</h4><div class="footer-links"><a href="services.html">Rental services</a><a href="fleet.html">Generator fleet</a><a href="dashboard.html">Customer dashboard</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div></div><div><h4>Power solutions</h4><div class="footer-links"><a href="services.html">Industrial power</a><a href="services.html">Construction sites</a><a href="services.html">Events &amp; festivals</a><a href="services.html">Emergency backup</a></div></div><div><h4>Get in touch</h4><p>+1 (800) 555-0148<br>support@generatorsupply.example<br>Mon–Sun · 24-hour response</p></div></div><div class="copyright">© <span data-year></span> PowerStore Generator Rental. All rights reserved. &nbsp; · &nbsp; Built for reliable power.</div></div></footer><script src="assets/script.js"></script></body></html>
